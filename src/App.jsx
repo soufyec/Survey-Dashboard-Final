@@ -24,7 +24,7 @@ const PALETTE = ["#0c2d48","#145374","#2e86ab","#5da9c6","#a3d5e0","#7b2d8e","#2
 const FONT = "'Georgia',serif";
 
 function countSingle(data, field) {
-  const c: Record<string,number> = {};
+  const c = {};
   data.forEach(r => { const v = r[field]; if (v) c[v] = (c[v]||0) + 1; });
   return Object.entries(c).sort((a,b) => b[1]-a[1]).map(([k,v]) => ({
     name: (LB[field]||{})[k]||k, value: v, pct: +(v/data.length*100).toFixed(1), key: k
@@ -32,7 +32,7 @@ function countSingle(data, field) {
 }
 
 function countMulti(data, field) {
-  const c: Record<string,number> = {};
+  const c = {};
   data.forEach(r => { const a = r[field]; if (Array.isArray(a)) a.forEach(x => { c[x] = (c[x]||0) + 1; }); });
   return Object.entries(c).sort((a,b) => b[1]-a[1]).map(([k,v]) => ({
     name: (LB[field]||{})[k]||k, value: v, pct: +(v/data.length*100).toFixed(1), key: k
